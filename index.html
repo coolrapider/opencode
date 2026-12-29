@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeQuest — Anime Life & Habit Tracker</title>
+  <meta name="description" content="LifeQuest is a gamified, anime-themed life tracker. Track habits, goals, fitness, budget & savings, skills, and reminders in one beautiful app." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
+  <style>
+    :root {
+      --bg: #0d0c1a;
+      --bg-card: #17152c;
+      --text: #f5f3ff;
+      --muted: #b3aed6;
+      --pink: #ff5fa2;
+      --purple: #9b6bff;
+      --cyan: #3ee8ff;
+      --green: #45f5b0;
+      --orange: #ffad4d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    /* Animated rainbow glow bar */
+    @keyframes rgbMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .rgb-line {
+      height: 3px;
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan), var(--green), var(--orange), var(--pink));
+      background-size: 200% 100%;
+      animation: rgbMove 6s linear infinite;
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(13, 12, 26, 0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { font-weight: 900; font-size: 21px; letter-spacing: 0.8px; display: flex; align-items: center; gap: 8px; }
+    .logo span.badge { background: linear-gradient(135deg, var(--purple), var(--pink)); padding: 4px 9px; border-radius: 10px; font-size: 15px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 15px; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-block; font-weight: 800; font-size: 15px; padding: 12px 22px;
+      border-radius: 14px; transition: transform .18s ease, box-shadow .18s ease;
+      cursor: pointer; border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(155, 107, 255, 0.38);
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+    }
+    .btn-sm { padding: 9px 16px; font-size: 14px; }
+
+    /* Hero */
+    header.hero { position: relative; padding: 90px 0 70px; text-align: center; }
+    .hero::before {
+      content: ""; position: absolute; inset: -100px 0 auto; height: 600px; z-index: -1;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(255, 95, 162, 0.22), transparent 45%),
+        radial-gradient(circle at 75% 25%, rgba(62, 232, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 65%, rgba(155, 107, 255, 0.24), transparent 50%);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+      border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--cyan);
+      background: rgba(62, 232, 255, 0.09); border: 1px solid rgba(62, 232, 255, 0.28);
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(38px, 6.5vw, 68px);
+      font-weight: 900; line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 20px;
+    }
+    .grad-text {
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.sub { max-width: 660px; margin: 0 auto 32px; color: var(--muted); font-size: 19px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+    /* Phone mockup */
+    .phone-stage { margin-top: 56px; display: flex; justify-content: center; perspective: 900px; }
+    .phone {
+      width: 310px; border-radius: 38px; padding: 14px;
+      background: linear-gradient(145deg, rgba(255,95,162,.6), rgba(155,107,255,.6), rgba(62,232,255,.6));
+      background-size: 200% 200%; animation: rgbMove 8s ease infinite;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 60px rgba(155,107,255,0.28);
+    }
+    .phone-screen { background: #111022; border-radius: 28px; padding: 20px 16px; text-align: left; }
+    .hero-mini { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .avatar {
+      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #9b6bff, #ff5fa2);
+      display: grid; place-items: center; font-weight: 900; font-size: 20px;
+      border: 2px solid rgba(255,255,255,0.5); box-shadow: 0 0 18px rgba(255,95,162,.5);
+    }
+    .lvl-chip { background: var(--purple); font-size: 11px; font-weight: 900; padding: 2px 9px; border-radius: 99px; display: inline-block; margin-top: 4px; }
+    .bar { height: 7px; background: rgba(255,255,255,0.09); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar > div { height: 100%; border-radius: 99px; }
+    .mini-card { background: #1b1933; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 12px; margin-top: 10px; font-size: 12px; }
+    .mini-card h5 { font-size: 13px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+
+    /* Sections */
+    section { padding: 76px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 46px; }
+    .section-head h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 900; margin-bottom: 12px; }
+    .section-head p { color: var(--muted); font-size: 17px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px; padding: 26px 22px; position: relative; overflow: hidden;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(155,107,255,0.45); }
+    .icon {
+      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+      font-size: 24px; margin-bottom: 16px;
+    }
+    .card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14.5px; }
+
+    /* Beta section */
+    .beta-box {
+      border-radius: 28px; padding: 42px 28px; text-align: center;
+      background: linear-gradient(145deg, rgba(155,107,255,0.16), rgba(255,95,162,0.12));
+      border: 1px solid rgba(155,107,255,0.38);
+    }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 28px 0; text-align: left; }
+    .step { background: rgba(0,0,0,0.22); border-radius: 16px; padding: 16px; font-size: 14px; color: var(--muted); }
+    .step b { color: #fff; display: block; margin-bottom: 6px; font-size: 15px; }
+    .step .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--purple); color: #fff; font-weight: 900; margin-bottom: 10px; }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 32px 0 42px; color: var(--muted); font-size: 14px;
+    }
+    .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .foot-links a { margin-left: 20px; color: var(--muted); }
+    .foot-links a:hover { color: #fff; }
+
+    @media (max-width: 720px) {
+      .nav-links a:not(.btn) { display: none; }
+      header.hero { padding-top: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="#" class="logo"><span class="badge">⚡</span> LifeQuest</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#worlds">Worlds</a>
+        <a href="#beta">Beta Test</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="#beta" class="btn btn-primary btn-sm">Get the App</a>
+      </div>
+    </div>
+    <div class="rgb-line"></div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="pill">⚡ All-in-one life tracker • No other apps needed</div>
+      <h1>Turn Your Life Into an <span class="grad-text">Anime Adventure.</span></h1>
+      <p class="sub">
+        Build habits, crush goals, track workouts & calories, master your money, learn new skills, and never miss a reminder — wrapped in your favorite anime world.
+      </p>
+      <div class="cta-row">
+        <a href="#beta" class="btn btn-primary">Join the Beta Test 🚀</a>
+        <a href="#features" class="btn btn-outline">Explore Features</a>
+      </div>
+
+      <!-- Pure CSS app preview -->
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="hero-mini">
+              <div class="avatar">GS</div>
+              <div>
+                <div style="font-weight:800;font-size:15px">Welcome back, Hero!</div>
+                <div style="font-size:11px;color:var(--muted)">Guide: Mythical World</div>
+                <span class="lvl-chip">LVL 4 • 🔥 12d streak</span>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between">XP Progress <b style="color:#fff">180 / 250 XP</b></div>
+            <div class="bar"><div style="width:72%;background:linear-gradient(90deg,#9b6bff,#ff5fa2)"></div></div>
+
+            <div class="mini-card">
+              <h5>Daily To-Do 📜 <span style="color:var(--green)">+15 XP</span></h5>
+              <div>✅ Morning workout</div>
+              <div>✅ Drink 6 glasses of water</div>
+              <div style="color:var(--muted)">⬜ Read 20 pages</div>
+            </div>
+            <div class="mini-card">
+              <h5>Monthly Goals 🎯 <span style="color:var(--purple)">80%</span></h5>
+              <div class="bar" style="margin-top:2px"><div style="width:80%;background:var(--purple)"></div></div>
+            </div>
+            <div class="mini-card">
+              <h5>Budget & Savings 💰 <span style="color:var(--cyan)">On track</span></h5>
+              <div class="bar" style="margin-top:2px"><div style="width:45%;background:var(--cyan)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Everything You Need, <span class="grad-text">One App.</span></h2>
+        <p>Stop jumping between five different trackers. LifeQuest brings every part of your day into one gamified quest log.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon" style="background:rgba(155,107,255,.18)">🎮</div>
+          <h3>Gamified Progress & XP</h3>
+          <p>Earn XP for completing daily tasks, workouts, and goals. Level up your hero, unlock achievement badges, and keep your daily streak alive.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:rgba(255,95,162,.16)">🌸</div>
+          <h3>Anime Theme Studio</h3>
+          <p>Choose your anime guide character, spawn world (Mythical, IRL, Beast, Cyberpunk…), and aura color with a glowing RGB theme.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:rgba(62,232,255,.14)">🎯</div>
+          <h3>Monthly & Annual Goals</h3>
+          <p>Set Goal 1, Goal 2, Goal 3 and annual quests. Track monthly progress visually and celebrate when you crush a milestone.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:rgba(255,173,77,.16)">💪</div>
+          <h3>Fitness Dojo</h3>
+          <p>Log daily calories, workouts by exercise, weight, sets & reps, steps, and calorie-burn achievements — all in one place.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:rgba(69,245,176,.15)">💰</div>
+          <h3>Budget & Savings</h3>
+          <p>Track today's expenses, monthly and yearly budgets, category breakdowns (groceries, food, cloth, transport) and grow your savings chest.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:rgba(255,95,162,.16)">🧠</div>
+          <h3>Skill Tree</h3>
+          <p>Organize skills you're learning now, skills you want to learn, and skills you'll need for the future — and watch them level up.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:rgba(62,232,255,.14)">🔔</div>
+          <h3>Smart Reminders</h3>
+          <p>Daily motivation quotes, drink-water reminders with a glass tracker, custom date & time reminders, workout alarms, and stretch warnings.</p>
+        </div>
+        <div class="card">
+          <div class="icon" style="background:rgba(155,107,255,.18)">🔒</div>
+          <h3>Private & Offline</h3>
+          <p>No login, no ads, no cloud tracking. Your personal goals, money, and fitness data stay stored privately on your own phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="worlds" style="background:rgba(255,255,255,0.02)">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Pick Your <span class="grad-text">Spawn World</span></h2>
+        <p>Choose where your character spawns and which aura color powers your journey.</p>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+        <div class="card" style="text-align:center"><div style="font-size:34px;margin-bottom:8px">🐉</div><h3>Mythical</h3></div>
+        <div class="card" style="text-align:center"><div style="font-size:34px;margin-bottom:8px">🌏</div><h3>IRL</h3></div>
+        <div class="card" style="text-align:center"><div style="font-size:34px;margin-bottom:8px">🐺</div><h3>Beast</h3></div>
+        <div class="card" style="text-align:center"><div style="font-size:34px;margin-bottom:8px">🔮</div><h3>Magic Academy</h3></div>
+        <div class="card" style="text-align:center"><div style="font-size:34px;margin-bottom:8px">🤖</div><h3>Cyberpunk</h3></div>
+        <div class="card" style="text-align:center"><div style="font-size:34px;margin-bottom:8px">🚀</div><h3>Space</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="beta">
+    <div class="wrap">
+      <div class="beta-box">
+        <h2 style="font-size:32px;font-weight:900;margin-bottom:10px">Be a Founding Beta Tester 🎮</h2>
+        <p style="color:var(--muted);max-width:620px;margin:0 auto 12px">
+          LifeQuest is coming to Google Play. We are recruiting closed-track testers on Android — try the app free before launch and help shape it!
+        </p>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><b>Send your Gmail</b>Email us your Gmail address so we can add you to the private Google Play testing list.</div>
+          <div class="step"><span class="num">2</span><b>Join the Play test</b>Click the invite link we send, accept the test on Google Play, and install LifeQuest.</div>
+          <div class="step"><span class="num">3</span><b>Stay opted in 14 days</b>Keep the test active for 14 days and send us your feedback. That's it!</div>
+        </div>
+        <div class="cta-row">
+          <!-- Replace YOUR_EMAIL@example.com with your real email address -->
+          <a href="mailto:YOUR_EMAIL@example.com?subject=LifeQuest%20Beta%20Tester%20Signup&body=Hi!%20Please%20add%20my%20Gmail%20to%20the%20LifeQuest%20closed%20test.%20My%20Gmail%20is%3A%20" class="btn btn-primary">Apply via Email 📩</a>
+          <a href="privacy.html" class="btn btn-outline">Read Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div>© 2026 LifeQuest. Crafted for everyday heroes.</div>
+      <div class="foot-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <!-- Replace YOUR_EMAIL@example.com with your real email address -->
+        <a href="mailto:YOUR_EMAIL@example.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
